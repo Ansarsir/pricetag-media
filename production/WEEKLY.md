@@ -20,7 +20,7 @@ Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), u
 ## 3. Upload and schedule (needs the owner's Mac awake with the Claude desktop app open)
 Use the built-in browser (signed in to the channel's Google account). Upload page: https://studio.youtube.com/channel/UCADqOMyR8MC_Uf4PvXCvTpQ/videos/upload?d=ud
 - Attach the file without dragging: in the page, `fetch("https://raw.githubusercontent.com/Ansarsir/pricetag-media/main/videos/<file>")` → Blob → File → set `input[type=file]` via DataTransfer and dispatch `change`.
-- Title; description with chapters, sources, the Recommended reads section with affiliate links tagged `thepricetag-20` plus "As an Amazon Associate I earn from qualifying purchases.", and the line "For education only, not financial advice. Narration is AI-generated."; "No, it's not made for kids"; Show more → "Yes, AI was used"; "No paid promotion"; long video category Education.
+- Title; description with (for debt, credit, interest or budgeting topics) the Gumroad tracker line from README rule 10 right after the opening paragraph, then chapters, sources, the Recommended reads section with affiliate links tagged `thepricetag-20` plus "As an Amazon Associate I earn from qualifying purchases.", and the line "For education only, not financial advice. Narration is AI-generated."; "No, it's not made for kids"; Show more → "Yes, AI was used"; "No paid promotion"; long video category Education.
 - Thumbnail (long episode): fetch the PNG from raw.githubusercontent.com the same way and set it on the thumbnail file input (channel is phone-verified).
 - Visibility → Schedule, time zone (GMT-05:00) New York:
   - Long episode: Tuesday 9:00 AM ET.
