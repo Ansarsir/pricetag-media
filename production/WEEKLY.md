@@ -13,13 +13,15 @@ Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), u
 2. Write `production/epNN/script.py` in the same format as ep01 (list of (narration, visual spec)), 30–45 beats, ~400–550 words. Main character Maya; vary the cast and story setup each week.
 3. Generate narration per beat (`tts_v1.py` pattern, voice af_heart), then build the composition (adapt `build_ep1.py`: light theme, Open Peeps characters with expression swaps, illustrated props, word-level captions), then the score (`score.py`: mood sections + SFX).
 4. Snapshot key frames (`npx hyperframes snapshot --at ...`), look at them, fix overlaps, then render.
-5. Make 4 Shorts with `production/scripts/make_short.sh` from the strongest 20–30 s segments.
-6. Commit videos to `videos/` and `videos/shorts/` (epNN_*.mp4, each <100 MB), update topics.md, push.
+5. Make a 1280x720 thumbnail (adapt `thumb_ep1.py`: big 3–5 word hook text, Maya with a strong expression, one bold number sticker; render with Playwright + /usr/bin/google-chrome), save to `videos/thumbs/`.
+6. Make 4 Shorts with `production/scripts/make_short.sh` from the strongest 20–30 s segments.
+7. Commit videos to `videos/` and `videos/shorts/` (epNN_*.mp4, each <100 MB), update topics.md, push.
 
 ## 3. Upload and schedule (needs the owner's Mac awake with the Claude desktop app open)
 Use the built-in browser (signed in to the channel's Google account). Upload page: https://studio.youtube.com/channel/UCADqOMyR8MC_Uf4PvXCvTpQ/videos/upload?d=ud
 - Attach the file without dragging: in the page, `fetch("https://raw.githubusercontent.com/Ansarsir/pricetag-media/main/videos/<file>")` → Blob → File → set `input[type=file]` via DataTransfer and dispatch `change`.
 - Title; description with chapters, sources and the line "For education only, not financial advice. Narration is AI-generated."; "No, it's not made for kids"; Show more → "Yes, AI was used"; "No paid promotion"; long video category Education.
+- Thumbnail (long episode): fetch the PNG from raw.githubusercontent.com the same way and set it on the thumbnail file input (channel is phone-verified).
 - Visibility → Schedule, time zone (GMT-05:00) New York:
   - Long episode: Tuesday 9:00 AM ET.
   - Shorts: Wednesday, Thursday, Saturday, Sunday 12:00 PM ET.
