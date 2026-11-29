@@ -10,7 +10,7 @@ Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), u
 
 ## 2. Make the episode
 1. Pick the next topic from `production/topics.md`; search the web for current facts and 1–2 real news stories from the past few weeks (Reuters, AP, CNBC, WSJ…). Check every number against a source.
-2. Write `production/epNN/script.py` in the same format as ep01 (list of (narration, visual spec)), 30–45 beats, ~400–550 words. Main character Maya; vary the cast and story setup each week.
+2. Write `production/epNN/script.py` in the same format as ep01 (list of (narration, visual spec)), 30–45 beats, ~400–550 words. The last beats must include the product call-to-action from README rule 10 (spoken line + product cover on screen + "Link in the description"), then the comment prompt. Main character Maya; vary the cast and story setup each week.
 3. Generate narration per beat (`tts_v1.py` pattern, voice af_heart), then build the composition (adapt `build_ep1.py`: light theme, Open Peeps characters with expression swaps, illustrated props, word-level captions), then the score (`score.py`: mood sections + SFX).
 4. Snapshot key frames (`npx hyperframes snapshot --at ...`), look at them, fix overlaps, then render.
 5. Make a 1280x720 thumbnail (adapt `thumb_ep1.py`: big 3–5 word hook text, Maya with a strong expression, one bold number sticker; render with Playwright + /usr/bin/google-chrome), save to `videos/thumbs/`.
