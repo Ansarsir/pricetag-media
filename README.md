@@ -24,4 +24,5 @@ Media and production setup for the YouTube channel **The Price Tag** (@thepricet
 5. Sources on screen and in the description for every number.
 6. Variety: different story setups and structures each week; no near-identical templates.
 7. Owner input is optional; if sent, it becomes the episode's strongest line.
-8. Upload: answer YouTube's AI-use question honestly (AI narration). Not made for kids. "For education only, not financial advice" in every description.
+8. Affiliate links: Amazon Associates US tracking ID `thepricetag-20`. Each long episode's description gets a "Recommended reads (affiliate links)" section with 1–2 genuinely relevant books or products (Amazon search links with `&tag=thepricetag-20`, or product links with the tag), followed by the exact line "As an Amazon Associate I earn from qualifying purchases." Never click our own links or buy through them.
+9. Upload: answer YouTube's AI-use question honestly (AI narration). Not made for kids. "For education only, not financial advice" in every description.
