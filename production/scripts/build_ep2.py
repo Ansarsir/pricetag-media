@@ -7,6 +7,10 @@ from script import S
 import peeps
 durs=json.load(open(f"{BEATS}/durs.json")); N=len(S)
 ST=[round(sum(durs[:i]),3) for i in range(N)]; TOT=round(sum(durs),3)
+# scene ids keep the first-draft numbering; ORDER maps playback position -> scene id
+ORDER=list(range(0,22))+list(range(24,35))+[22,35,36,37]; assert len(ORDER)==N
+T={sid:ST[k] for k,sid in enumerate(ORDER)}; DD={sid:durs[k] for k,sid in enumerate(ORDER)}
+SC={sid:S[k] for k,sid in enumerate(ORDER)}
 VB=peeps.VB
 CAST={"maya":dict(head="MediumBangs",skin="#C68642",top="#FFB800"),
       "dev":dict(head="ShortTwo",skin="#8D5524",top="#3D7BFF"),
@@ -29,8 +33,8 @@ def slam(sel,t): J(f'tl.from("{sel}",{{scale:3,opacity:0,rotation:-20,duration:.
 def cnt(sel,t,v,pre="$",post="",dec=0,d=1.6,comma=False):
     fmt='o.v.toLocaleString("en-US",{minimumFractionDigits:%d,maximumFractionDigits:%d})'%(dec,dec) if comma else f'o.v.toFixed({dec})'
     J(f'(function(){{const o={{v:0}};tl.to(o,{{v:{v},duration:{d},ease:"power2.out",onUpdate:()=>{{document.querySelector("{sel}").textContent="{pre}"+{fmt}+"{post}";}}}},{t:.3f});}})();')
-def scene(i,inner): sc.append(f'<div class="scene clip" id="s{i}" data-start="{ST[i]:.3f}" data-duration="{durs[i]:.3f}">{inner}</div>')
-d=durs; T=ST
+def scene(i,inner): sc.append(f'<div class="scene clip" id="s{i}" data-start="{T[i]:.3f}" data-duration="{DD[i]:.3f}">{inner}</div>')
+d=DD
 def src(txt,top=860,left=0,width=1920): return f'<div class="abs src" style="left:{left}px;width:{width}px;top:{top}px">{html.escape(txt)}</div>'
 
 # ---------- props ----------
@@ -52,12 +56,14 @@ enter("#c0a",T[0]); enter("#c0b",T[0],300); fade("#h0",T[0]+.1); pop("#nt0a",T[0
 pop("#ck0a",T[0]+2.2); pop("#ck0b",T[0]+3.0); pop("#eq0",T[0]+3.4); face("c0a","Smile","BigSmile",T[0]+3.4); face("c0b","Calm","SmileTeeth",T[0]+3.4)
 SFX+=[(T[0]+2.2,"pop"),(T[0]+3.0,"pop"),(T[0]+3.4,"ding")]
 # 1 bills pile on Dev
-bills=[("Car loan","+$133/mo"),("Insurance","+$132/mo"),("Total","+$265/mo")]
+bills=[("Car loan","+$133/mo"),("Insurance","+$132/mo")]
 scene(1, '<div class="abs yearchip" id="yc1" style="left:1340px;top:110px">1 YEAR LATER</div>'
       +"".join(f'<div class="abs bill" id="bl1_{k}" style="left:{760+k*60}px;top:{300+k*170}px;transform:rotate({(-3,2,-1)[k]}deg)"><span>{b}</span><b>{a}</b></div>' for k,(b,a) in enumerate(bills))
+      +'<div class="abs mtag" id="mt1" style="left:1380px;top:400px"><div class="mtq">?</div><div class="mts">per year</div></div>'
       +char("c1","dev","Hoodie",["Concerned","Tired"],60,330,600))
 enter("#c1",T[1]); pop("#yc1",T[1]+.1)
-for k in range(3): J(f'tl.from("#bl1_{k}",{{y:-700,rotation:{(k-1)*25},duration:.55,ease:"bounce.out"}},{T[1]+1.0+k*.55:.3f});'); SFX.append((T[1]+1.4+k*.55,"thud"))
+J(f'tl.from("#mt1",{{scale:0,rotation:-30,opacity:0,duration:.6,ease:"back.out(2.2)"}},{T[1]+3.6:.3f});tl.to("#mt1",{{rotation:6,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"}},{T[1]+4.3:.3f});tl.to("#mt1",{{x:420,y:-400,scale:.35,opacity:0,duration:.55,ease:"power2.in"}},{T[1]+d[1]-.6:.3f});'); SFX+=[(T[1]+3.6,"ding")]
+for k in range(2): J(f'tl.from("#bl1_{k}",{{y:-700,rotation:{(k-1)*25},duration:.55,ease:"bounce.out"}},{T[1]+1.0+k*.55:.3f});'); SFX.append((T[1]+1.4+k*.55,"thud"))
 face("c1","Concerned","Tired",T[1]+2.4); tilt("c1",T[1]+2.6,7)
 # 2 gauge
 scene(2, f'<div class="abs" id="g2" style="left:610px;top:170px">{GAUGE("g2")}</div><div class="abs bignum" id="n2" style="left:0;width:1920px;top:600px">???</div><div class="abs sub" id="sb2" style="left:0;width:1920px;top:830px">one three-digit number, 300 to 850</div>')
@@ -72,7 +78,7 @@ scene(4, '<div class="abs stub" id="pb4"><div class="sth">PAY STUB</div><div cla
       +char("c4","maya","Paper",["Calm","Awe"],60,330,600))
 enter("#c4",T[4]); fade("#pb4",T[4]+.2,200); slam("#stp4",T[4]+2.0); face("c4","Calm","Awe",T[4]+2.2); SFX.append((T[4]+2.1,"thud"))
 # 5 xlist
-xs=S[5][1][1]
+xs=SC[5][1][1]
 scene(5, '<div class="abs headline" id="h5" style="left:600px;width:1300px;top:120px">Not in your FICO Score</div>'+"".join(f'<div class="abs xrow" id="xr5_{k}" style="top:{300+k*170}px">{x}<div class="strike" id="sk5_{k}"></div></div>' for k,x in enumerate(xs))+src("Source: myFICO, “What’s in my FICO Scores”",880,600,1300)
       +char("c5","maya","Paper",["Suspicious","Cheeky"],40,380,520))
 enter("#c5",T[5]); fade("#h5",T[5])
@@ -96,7 +102,7 @@ SFX.append((T[6]+.1,"swoosh"))
 for i in (7,8,9): J(f'tl.from("#s{i} .leg.on",{{scale:.85,duration:.4,ease:"back.out(2.5)"}},{T[i]+.2:.3f});tl.from("#pct{i}",{{scale:.4,opacity:0,duration:.4,ease:"back.out(2)"}},{T[i]+.2:.3f});'); SFX.append((T[i]+.2,"pop"))
 J(f'tl.to("#sg7_0",{{scale:1.06,transformOrigin:"300px 300px",duration:.4,yoyo:true,repeat:3}},{T[7]+.5:.3f});')
 # 10 missing
-miss=S[10][1][1]
+miss=SC[10][1][1]
 scene(10, '<div class="abs headline" id="h10" style="left:600px;width:1300px;top:120px">What’s missing?</div>'+"".join(f'<div class="abs ghost" id="gh10_{k}" style="left:{640+k*420}px;top:380px"><div class="q">?</div>{m}</div>' for k,m in enumerate(miss))
       +char("c10","dev","TeeArmsCrossed",["Serious","Contempt"],40,380,520))
 enter("#c10",T[10]); fade("#h10",T[10])
@@ -140,19 +146,23 @@ pop("#nf19",T[19]); cnt("#n19",T[19]+1.4,3944,"$","",0,2.6,True); fade("#sb19",T
 scene(20, '<div class="abs hbar" style="top:300px"><span>Good credit</span><div class="hb g" id="hb20a"></div><b>$2,359</b></div><div class="abs hbar" style="top:500px"><span>Poor credit</span><div class="hb r" id="hb20b"></div><b>$3,944</b></div><div class="abs diffchip" id="df20" style="left:1370px;top:680px">+67%</div><div class="abs sub" id="sb20" style="left:0;width:1300px;top:720px">same clean driving record</div>'+src("Median full-coverage premiums · NerdWallet, Nov 2026",860))
 J(f'tl.from("#hb20a",{{scaleX:0,transformOrigin:"left",duration:.8}},{T[20]+.2:.3f});tl.from("#hb20b",{{scaleX:0,transformOrigin:"left",duration:1.2}},{T[20]+1.0:.3f});'); slam("#df20",T[20]+4.2); fade("#sb20",T[20]+5.4); SFX+= [(T[20]+4.2,"thud")]
 # 21 states
-st=S[21][1][1]
+st=SC[21][1][1]
 scene(21, '<div class="abs headline" id="h21" style="left:0;width:1920px;top:140px;font-size:68px">These states ban credit-based car insurance pricing</div>'+"".join(f'<div class="abs statepill" id="sp21_{k}" style="left:{180+k*540}px;top:420px">{s}</div>' for k,s in enumerate(st))+'<div class="abs sub" id="sb21" style="left:0;width:1920px;top:660px">Most other states allow it</div>'+src("Source: NerdWallet, Nov 2026",860))
 fade("#h21",T[21])
 for k in range(3): pop(f"#sp21_{k}",T[21]+1.6+k*.5); SFX.append((T[21]+1.6+k*.5,"pop"))
 fade("#sb21",T[21]+3.4)
-# 22 tally
-scene(22, '<div class="abs tally" id="tl22"><div class="rt">DEV’S SCORE TAX</div><div class="trow" id="tr22a"><span>Car loan</span><span>+$1,596</span></div><div class="trow" id="tr22b"><span>Insurance</span><span>+$1,585</span></div><div class="ttot" id="tt22"><span>Per year</span><span id="tv22">$0</span></div></div>'+src("Illustration: $133/mo × 12 + NerdWallet median premium gap",860,700,1200)
-      +char("c22","dev","Hoodie",["Concerned","Tired"],40,330,600))
-enter("#c22",T[22]); fade("#tl22",T[22]+.2,200); fade("#tr22a",T[22]+1.0); fade("#tr22b",T[22]+1.6); cnt("#tv22",T[22]+2.4,3181,"$","",0,1.6,True); face("c22","Concerned","Tired",T[22]+3.0); SFX+= [(T[22]+2.4,"coins")]
-# 23 same paycheck
-scene(23, '<div class="abs headline" id="h23" style="left:460px;width:1000px;top:250px">Same paycheck.<br><span class="hl">Very different life.</span></div>'
-      +char("c23a","maya","Coffee",["Smile","BigSmile"],20,420,480)+char("c23b","dev","Hoodie",["Tired","Tired"],1420,420,480,True))
-J(f'tl.from(["#c23a","#c23b"],{{y:300,opacity:0,duration:.5,stagger:.15,ease:"back.out(1.4)"}},{T[23]:.3f});'); fade("#h23",T[23]+.2); face("c23a","Smile","BigSmile",T[23]+1.2)
+# 22 REVEAL of the mystery price tag (plays right before the CTA)
+_w=SC[22][0]; _f=_w.index("about")/len(_w); RV=T[22]+_f*(d[22]-.35)
+scene(22, '<div class="abs burst22" style="left:860px;top:220px"></div><div class="abs burst22" style="left:860px;top:220px"></div><div class="abs mtag big" id="mt22" style="left:560px;top:110px"><div class="mtq" id="mq22">?</div><div class="mtv" id="mv22">$3,181<small> a year</small></div></div>'
+      +'<div class="abs revrows" id="rr22"><div><span>Car loan</span><b>+$1,596</b></div><div><span>Insurance</span><b>+$1,585</b></div></div>'
+      +'<div class="abs headline" id="h22" style="left:310px;width:1300px;top:700px;font-size:56px;white-space:nowrap">Same paycheck. <span class="hl">Very different life.</span></div>'
+      +src("Illustration: $133/mo × 12 + NerdWallet median premium gap",860,420,1080)
+      +char("c22a","maya","Coffee",["Smile","BigSmile"],-20,470,430)+char("c22b","dev","Hoodie",["Concerned","Tired"],1510,470,430,True))
+J(f'tl.from("#mt22",{{scale:.2,y:-300,x:500,opacity:0,duration:.6,ease:"back.out(1.6)"}},{T[22]:.3f});tl.to("#mt22",{{rotation:4,duration:.08,yoyo:true,repeat:{max(3,int((RV-T[22]-.8)/.08))},ease:"none"}},{T[22]+.7:.3f});')
+J(f'tl.set("#mq22",{{opacity:0}},{RV:.3f});tl.fromTo("#mv22",{{opacity:0,scale:.2}},{{opacity:1,scale:1,duration:.5,ease:"elastic.out(1,0.45)"}},{RV:.3f});tl.fromTo(".burst22",{{scale:0,opacity:1}},{{scale:2.4,opacity:0,duration:.8,stagger:.05}},{RV:.3f});')
+J(f'tl.from("#rr22 div",{{x:200,opacity:0,stagger:.3,duration:.4}},{T[22]+1.6:.3f});'); fade("#h22",RV+2.2)
+J(f'tl.from(["#c22a","#c22b"],{{y:300,opacity:0,duration:.5,stagger:.15,ease:"back.out(1.4)"}},{T[22]:.3f});'); face("c22a","Smile","BigSmile",RV+.3); face("c22b","Concerned","Tired",RV+.3)
+SFX+=[(RV-.05,"reveal"),(RV,"coins")]
 # 24 glitch
 scene(24, '<div class="abs glitchbg" id="gb24"></div><div class="abs glitch" id="gl24" data-t="ERROR">ERROR</div><div class="abs scorebox" id="sx24">Your score: <span id="sv24">742</span></div>')
 J(f'tl.from("#gl24",{{scale:.4,opacity:0,duration:.25}},{T[24]:.3f});tl.to("#gl24",{{x:"random(-24,24)",skewX:"random(-20,20)",duration:.06,repeat:{int(d[24]/.06)-2},yoyo:true,ease:"none"}},{T[24]+.25:.3f});tl.to("#gb24",{{opacity:.5,duration:.08,repeat:{int(d[24]/.16)},yoyo:true}},{T[24]:.3f});')
@@ -205,9 +215,13 @@ scene(37, '<div class="abs headline" id="h37" style="left:0;width:1920px;top:120
 fade("#h37",T[37]); pop("#cb37a",T[37]+1.4); pop("#cb37b",T[37]+1.9); pop("#pl37",T[37]+2.8); SFX+= [(T[37]+1.4,"pop"),(T[37]+1.9,"pop")]
 
 # transitions: soft rise + slow push-in (ep01 used side slides)
-J(f'const ST={json.dumps(ST)},DU={json.dumps([round(x,3) for x in durs])};for(let i=0;i<ST.length;i++){{tl.from("#s"+i,{{y:70,opacity:0,duration:.28,ease:"power3.out"}},ST[i]);tl.fromTo("#s"+i,{{scale:1}},{{scale:1.035,duration:DU[i],ease:"none"}},ST[i]);}}')
+J(f'const ST={json.dumps(ST)},DU={json.dumps([round(x,3) for x in durs])},ID={json.dumps(ORDER)};for(let i=0;i<ST.length;i++){{tl.from("#s"+ID[i],{{y:70,opacity:0,duration:.28,ease:"power3.out"}},ST[i]);tl.fromTo("#s"+ID[i],{{scale:1}},{{scale:1.035,duration:DU[i],ease:"none"}},ST[i]);}}')
 J(f'tl.to("#blobA",{{x:280,y:140,duration:{TOT},ease:"none"}},0);tl.to("#blobB",{{x:-240,y:-110,duration:{TOT},ease:"none"}},0);')
 for k in range(1,N): SFX.append((ST[k],"whoosh"))
+H0=T[1]+d[1]-.1; H1=T[22]
+corner=f'<div class="clip" id="hg" data-start="{H0:.3f}" data-duration="{H1-H0:.3f}" style="position:absolute;left:1700px;top:24px;width:190px;height:100px"><div class="ctag"><div class="cfill" id="cf"></div><div class="cq">?</div></div></div>'
+J(f'tl.from("#hg .ctag",{{scale:2.5,opacity:0,duration:.4,ease:"back.out(1.8)"}},{H0:.3f});tl.fromTo("#cf",{{scaleY:0}},{{scaleY:1,transformOrigin:"bottom",duration:{H1-H0:.3f},ease:"none"}},{H0:.3f});')
+for sid in (4,12,18,24,29): J(f'tl.to("#hg .ctag",{{scale:1.25,duration:.18,yoyo:true,repeat:1}},{T[sid]:.3f});tl.fromTo("#hg .cq",{{rotation:-20}},{{rotation:0,duration:.5,ease:"elastic.out(1,0.4)"}},{T[sid]:.3f});'); SFX.append((T[sid]+.05,"tick"))
 # captions
 caps=[]
 for i in range(N):
@@ -226,7 +240,7 @@ CSS=open(f"{here}/ep1.css").read()+open(f"{here}/ep2.css").read()
 doc=f'''<!doctype html><html lang="en" data-resolution="landscape"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/><script src="assets/gsap.min.js"></script><style>{CSS}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOT}" data-width="1920" data-height="1080">
 <div class="clip" id="bg" data-start="0" data-duration="{TOT}" style="position:absolute;inset:0"><div class="blob" id="blobA" style="left:-250px;top:-250px;width:900px;height:900px;background:#b9e6cf"></div><div class="blob" id="blobB" style="left:1250px;top:520px;width:900px;height:900px;background:#ffd98a"></div><div class="brand">THE PRICE TAG</div></div>
-{"".join(sc)}{caph}
+{"".join(sc)}{corner}{caph}
 <audio class="clip" id="aud" src="assets/mix.wav" data-start="0" data-duration="{TOT}"></audio></div>
 <script>const tl=gsap.timeline({{paused:true}});
 {chr(10).join(JS)}

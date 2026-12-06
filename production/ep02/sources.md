@@ -13,3 +13,5 @@
 | Free weekly credit reports at AnnualCreditReport.com (permanent) | FTC: https://consumer.ftc.gov/consumer-alerts/2023/10/you-now-have-permanent-access-free-weekly-credit-reports |
 
 Opinion lines (labelled "Our take" on screen): salary not counting "feels a little unfair"; you can move your score faster than you can get a raise. Maya and Dev are fictional.
+| Shorts reveal: average FICO Score 714 | FICO, Spring 2026 FICO Score Credit Insights (Mar 24, 2026): https://investors.fico.com/news-releases/news-release-details/ficor-score-credit-insights-report-average-fico-score-dips-714 |
+| Mystery price tag (long episode): $3,181 a year | Same illustration as above, revealed right before the CTA |

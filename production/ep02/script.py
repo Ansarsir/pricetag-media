@@ -2,7 +2,7 @@
 # Each entry = (narration, visual spec). Sources: see production/ep02/sources.md
 S = [
 ("Maya and her friend Dev just started the same job. Same title. Same salary.", ("duo","Maya","Dev","Same job, same pay")),
-("A year later, Dev is paying over two hundred fifty dollars more every month, for the same life.", ("duo_bills","+$265 a month")),
+("A year later, Dev pays more every month for the same life. This price tag hides how much more, per year. We'll open it at the end.", ("duo_bills","mystery price tag: ? per year")),
 ("The difference isn't what they earn. It's a three digit number.", ("gauge","300–850")),
 ("Today: why your credit score can matter more than your salary.", ("title","Score vs. Salary","Why the 3-digit number wins")),
 ("First, the surprise. Your salary isn't in your credit score at all.", ("paystub","Salary","NOT in your score")),
@@ -23,8 +23,6 @@ S = [
 ("A NerdWallet analysis published in November found drivers with poor credit pay a median of about three thousand nine hundred dollars a year for full coverage.", ("number","$3,944","per year, poor credit · NerdWallet, Nov 2026")),
 ("Drivers with good credit pay about twenty three hundred sixty. That's roughly sixty seven percent more, with the same clean driving record.", ("compare","$2,359","$3,944","+67%")),
 ("Only a few states, like California, Hawaii and Massachusetts, ban that for car insurance.", ("states",["California","Hawaii","Massachusetts"])),
-("Add it up, and Dev's score costs him over three thousand dollars a year, on one car alone.", ("tally","$3,181 a year")),
-("Same paycheck. Very different life.", ("text","Same paycheck. Very different life.")),
 ("And here's the scary part. Your score can be wrong through no fault of your own.", ("glitch","ERROR")),
 ("In spring twenty twenty two, a coding glitch at Equifax sent inaccurate credit scores to lenders.", ("news","Equifax coding glitch","Spring 2022")),
 ("Equifax has agreed to a one hundred million dollar settlement covering about four million people, while denying wrongdoing.", ("number","$100M","settlement · about 4 million people · Equifax denies wrongdoing")),
@@ -36,6 +34,7 @@ S = [
 ("Three. Don't rush to close your oldest card. Its age helps your history.", ("list",2)),
 ("Four. Check your reports. They're free every week at annual credit report dot com. Dispute anything wrong.", ("list",3)),
 ("Maya did all four in one evening. Dev's doing his tonight.", ("duo_end","One evening")),
+("Time to open the price tag. Add the car loan and the insurance, and Dev's score costs him about three thousand one hundred eighty dollars a year, on one car. Same paycheck. Very different life.", ("reveal","$3,181 a year")),
 ("If card balances are what's holding your score back, we made a simple tracker that shows your debt free date and the interest you'll save. It's linked in the description.", ("cta","products/debt_tracker_cover.png","Link in the description")),
 ("Your salary is what you earn. Your score decides how much of it you keep.", ("logo","The Price Tag","The money behind everyday things")),
 ("So, should your salary count in your credit score? Tell us what you think in the comments.", ("comments","Should salary count?")),

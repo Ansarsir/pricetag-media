@@ -22,7 +22,7 @@ def kick(amp=.5):
 def hat(amp=.05):
     n=int(.05*sr); return amp*rng.standard_normal(n)*np.exp(-np.arange(n)/250)
 # sections: (start_beat,end_beat,mood)
-SEC=[(0,4,"curious"),(4,12,"pulse"),(12,24,"tension"),(24,29,"glitch"),(29,35,"bright"),(35,38,"bright")]
+SEC=[(0,4,"curious"),(4,12,"pulse"),(12,22,"tension"),(22,27,"glitch"),(27,33,"bright"),(33,34,"pulse"),(34,37,"bright")]
 for b0,b1,mood in SEC:
     t0,t1=float(ST[b0]),float(ST[b1])
     if mood=="curious":
@@ -86,7 +86,7 @@ def coinsnd():
     n=int(.25*sr); t=np.arange(n)/sr; return .12*np.exp(-t*18)*(np.sin(2*np.pi*2637*t)+np.sin(2*np.pi*3520*t))
 KIND={"whoosh":lambda:noise_whoosh(),"swoosh":lambda:noise_whoosh(.5,.12),"ding":ding,"coin":coinsnd,
       "coins":lambda:sum(np.pad(coinsnd(),(int(k*.07*sr),0))[:int(.9*sr)] if len(np.pad(coinsnd(),(int(k*.07*sr),0)))>=int(.9*sr) else np.pad(np.pad(coinsnd(),(int(k*.07*sr),0)),(0,int(.9*sr)))[:int(.9*sr)] for k in range(6)),
-      "thud":lambda:kick(.6),"buzz":lambda:.09*np.sign(np.sin(2*np.pi*110*np.arange(int(.45*sr))/sr))*np.exp(-np.arange(int(.45*sr))/sr*4),"pop":lambda:sweep(.12,400,1200,.12)}
+      "thud":lambda:kick(.6),"tick":lambda:sweep(.08,1800,2600,.07),"reveal":lambda:np.concatenate([sweep(.6,300,1500,.12),ding()]),"buzz":lambda:.09*np.sign(np.sin(2*np.pi*110*np.arange(int(.45*sr))/sr))*np.exp(-np.arange(int(.45*sr))/sr*4),"pop":lambda:sweep(.12,400,1200,.12)}
 for tm,kind in json.load(open(SFXF)): add(sfx,tm,KIND[kind]())
 voice,vsr=sf.read(f"{D}/audio.wav"); assert vsr==sr
 if voice.ndim>1: voice=voice.mean(1)
