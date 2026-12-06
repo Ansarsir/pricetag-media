@@ -8,6 +8,19 @@ Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), u
 - Characters: `git clone --depth 1 https://github.com/opeepsfun/open-peeps` (CC0). Use `production/scripts/peeps.py` (text conversion only; never execute the repo's code). Set its LIB path.
 - Animation: `npm install hyperframes gsap` in a work folder; copy `node_modules/gsap/dist/gsap.min.js` into the project's `assets/` (CDNs are blocked). Render with `HYPERFRAMES_NO_TELEMETRY=1 npx hyperframes render -o out.mp4` (slow: ~15 s of render per second of video; run detached with HYPERFRAMES_RENDER_DETACHED=1 and poll).
 
+## 1b. Study last week's performance first (before choosing the angle or writing anything)
+In YouTube Studio (built-in browser), open Analytics for last week's long episode and each of its Shorts, and write the numbers to `production/epNN/analytics_prev.md`:
+- Impressions, impressions click-through rate, views, average view duration and % viewed, the retention curve (where the biggest drop is, especially in the first 30 s), traffic sources, and subscribers gained.
+- Shorts: views, "shown in feed" vs "viewed" rate, average % viewed.
+- Compare with the episode before it once there are two to compare.
+Then decide, and write down in the same file, the concrete changes for this week:
+- Low CTR (under ~4%) → rework title and thumbnail: shorter hook, stronger face/expression, one clear number, test the news angle in the title.
+- Big drop in the first 15–30 s → tighten the opening: news hook + mystery tag in the first 3 s, no slow setup.
+- Mid-video drops → cut or speed up that kind of section; move the strongest number earlier.
+- Traffic mostly from Shorts or browse → lean the format that way; note which Short pulled best and copy its style.
+If the Mac or Studio can't be reached, say so in the report and use the most recent numbers in the repo.
+The weekly report must include these numbers and the changes made because of them.
+
 ## 2. Make the episode
 1. Pick the next topic from `production/topics.md`; search the web for current facts and 1–2 real news stories from the past few weeks (Reuters, AP, CNBC, WSJ…). Check every number against a source.
 2. Write `production/epNN/script.py` in the same format as ep01 (list of (narration, visual spec)), 30–45 beats, ~400–550 words. The last beats must include the product call-to-action from README rule 10 (spoken line + product cover on screen + "Link in the description"), then the comment prompt. Build the README rule 11 mystery price tag (corner hourglass that fills with progress, reveal before the CTA) into every episode and Short. Main character Maya; vary the cast and story setup each week.
@@ -44,4 +57,4 @@ Use the built-in browser (signed in to the channel's Google account). Upload pag
 - Verify in Studio's Videos and Shorts lists that each shows "Scheduled".
 
 ## 4. Report
-Send the owner a short summary: episode title, schedule, links, and anything that needs them. If the Mac was unreachable, say the files are ready in the repo and the upload is waiting.
+Send the owner a short summary: episode title, schedule, links, last week's analytics (CTR, average view duration, retention drop, traffic sources) and what was changed because of them, and anything that needs them. If the Mac was unreachable, say the files are ready in the repo and the upload is waiting.
