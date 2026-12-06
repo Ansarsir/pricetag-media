@@ -63,3 +63,10 @@ Shorts hook (README rule 11): "?" tag first 3 s, reveal in the last 3 s:
 2. 714: average US FICO Score (FICO, Spring 2026 Credit Insights)
 3. +$7,952: extra interest on the same car (our calculation, Experian Q2 2026 APRs)
 4. +$1,585: more a year for full coverage with poor credit (NerdWallet, Nov 2026)
+
+## Uploaded and scheduled (2026-12-06, verified "Scheduled" in Studio)
+- Long: https://youtu.be/3DLxgT-nxH8 · Tue Dec 8, 9:00 AM ET
+- Short 1: https://youtube.com/shorts/QaEGrNqDlek · Wed Dec 9, 12:00 PM ET
+- Short 2: https://youtube.com/shorts/M9s_qDCiCEg · Thu Dec 10, 12:00 PM ET
+- Short 3: https://youtube.com/shorts/NfYAFK6PrGs · Sat Dec 12, 12:00 PM ET
+- Short 4: https://youtube.com/shorts/aOe53PE5Bps · Sun Dec 13, 12:00 PM ET
