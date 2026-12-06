@@ -17,6 +17,22 @@ Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), u
 6. Make 4 Shorts with `production/scripts/make_short.sh` from the strongest 20–30 s segments.
 7. Commit videos to `videos/` and `videos/shorts/` (epNN_*.mp4, each <100 MB), update topics.md, push.
 
+## Opening and retention checklist (owner feedback on ep02; check before rendering)
+News angle up front:
+- The first 10–15 seconds open on the recent news story itself (outlet named on screen, e.g. "FOX 5 New York, Nov 30"), not on a fictional setup. Maya and the evergreen explainer come in after the news.
+- The news thread runs through the video: name it again in the middle and tie the tips back to it, not one self-contained section.
+- Title and thumbnail should point at the news hook where it fits.
+
+Mystery price tag (README rule 11), done strongly:
+- It is the first thing on screen (within ~3 s), with its own spoken line naming what it hides, e.g. "There's one number in this video your lender hopes you never work out."
+- Nothing on screen at setup may give the answer away: no part-figures that add up to it, no "per year" math visible.
+- The hidden number must not appear anywhere before the reveal, including the thumbnail, title, description, chapters and earlier scenes.
+- Corner tag: large enough to notice (at least ~260×140 px at 1920 wide), brand yellow from the start, fill visibly moving, a pulse and tick at every chapter.
+- Reveal right before the CTA: big pop, sound effect, the number held on screen for at least 2 s with its source line.
+- Shorts: "?" tag in the first 3 s, reveal in the last 3 s; the reveal number must not appear in the Short's title, banner text or description.
+
+Run order: a new rule pushed to README mid-run applies to that run. `git pull` before the final render and before upload.
+
 ## 3. Upload and schedule (needs the owner's Mac awake with the Claude desktop app open)
 Use the built-in browser (signed in to the channel's Google account). Upload page: https://studio.youtube.com/channel/UCADqOMyR8MC_Uf4PvXCvTpQ/videos/upload?d=ud
 - Attach the file without dragging: in the page, `fetch("https://raw.githubusercontent.com/Ansarsir/pricetag-media/main/videos/<file>")` → Blob → File → set `input[type=file]` via DataTransfer and dispatch `change`.
