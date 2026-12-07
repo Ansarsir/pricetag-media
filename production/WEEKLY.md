@@ -2,6 +2,9 @@
 
 Goal each week: 1 long episode (2.5–4 min, 16:9) + 4 Shorts (9:16, ≤60 s), uploaded to YouTube Studio and scheduled. Follow the Editorial rules in README.md.
 
+## 0. Study the competition (before picking the topic)
+Read production/competitors.md and follow its weekly procedure: study the benchmark channels' recent uploads and outliers, check what exists for the candidate topic, then decide topic, angle, title, thumbnail and hook based on what is working for them plus our own analytics. Append the dated log entry. Never copy another channel's script, visuals or wording; learn the pattern, make it ours.
+
 ## 1. Set up the workspace (fresh session each week)
 - Clone this repo (Ansarsir/pricetag-media) with push access.
 - Narration model: download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 ; `pip install --break-system-packages kokoro-onnx soundfile`.
