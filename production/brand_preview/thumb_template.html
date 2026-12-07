@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="UTF-8"/><script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:Anton;src:url(assets/Anton-Regular.ttf)}
+@font-face{font-family:Anon;font-weight:700;src:url(assets/AnonymousPro-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box} html,body{width:1280px;height:720px;overflow:hidden;background:#F6F1E7}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#F6F1E7}
+.abs{position:absolute}
+.card{width:470px;height:296px;border-radius:26px;background:#141A2A;border:8px solid #141A2A;box-shadow:14px 16px 0 rgba(20,26,42,.18);transform:rotate(-10deg)}
+.chip{width:78px;height:60px;border-radius:12px;background:#FFC400;left:52px;top:86px}
+.num{font-family:Anon;font-weight:700;color:#F6F1E7;font-size:32px;letter-spacing:4px;left:52px;top:180px}
+.rcpt{background:#FFFDF8;width:300px;padding:20px 24px 40px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),90% 100%,80% calc(100% - 14px),70% 100%,60% calc(100% - 14px),50% 100%,40% calc(100% - 14px),30% 100%,20% calc(100% - 14px),10% 100%,0 calc(100% - 14px));transform:rotate(6deg)}
+.rr{font-family:Anon;font-weight:700;font-size:26px;display:flex;justify-content:space-between;color:#141A2A;margin-top:8px}
+.t{font-family:Anton;font-size:128px;line-height:.95;color:#141A2A}
+.hl{background:#FFC400;padding:0 18px 0 40px;clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 50%)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1280" data-height="720">
+<div class="clip abs" id="all" data-start="0" data-duration="1" style="inset:0">
+ <svg class="abs" width="1280" height="720" style="opacity:.10;mix-blend-mode:multiply"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1280" height="720" filter="url(#gr)"/></svg>
+ <div class="abs t" style="left:56px;top:56px"><div>MINIMUM</div><div><span class="hl">TRAP</span></div></div>
+ <div class="abs card" style="left:70px;top:350px"><div class="abs chip"></div><div class="abs num">•••• 4412</div></div>
+ <div class="abs rcpt" style="left:530px;top:400px"><div class="rr"><span>MIN PAY</span><span>$90</span></div><div class="rr"><span>MONTHS</span><span>52</span></div><div class="rr" style="color:#D64545"><span>INTEREST</span><span>$1,679</span></div></div>
+ <svg class="abs" style="left:860px;top:40px;transform:rotate(8deg)" viewBox="-40 -120 480 680" width="400">
+  <path d="M200,120 C200,40 150,-20 120,-60 C100,-90 140,-110 160,-80" fill="none" stroke="#141A2A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M200,40 L340,150 L340,500 Q340,530 310,530 L90,530 Q60,530 60,500 L60,150 Z" fill="#FFC400" stroke="#141A2A" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="200" cy="120" r="22" fill="#F6F1E7" stroke="#141A2A" stroke-width="10"/>
+  <circle cx="150" cy="232" r="15" fill="#141A2A"/><circle cx="250" cy="232" r="15" fill="#141A2A"/>
+  <path d="M124,190 Q150,176 176,194" fill="none" stroke="#141A2A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M224,180 Q250,160 278,176" fill="none" stroke="#141A2A" stroke-width="11" stroke-linecap="round"/>
+  <ellipse cx="200" cy="292" rx="26" ry="22" fill="#141A2A"/>
+  <text x="200" y="420" text-anchor="middle" font-family="Anton" font-size="104" fill="#9E1F1F">$1,679</text>
+  <path d="M300,170 Q314,196 300,208 Q286,196 300,170Z" fill="#7FC4F2" stroke="#141A2A" stroke-width="5"/>
+ </svg>
+ <div class="abs" style="left:1180px;top:640px;font-family:Anton;font-size:22px;color:#141A2A;opacity:.5;transform:translateX(-100%);white-space:nowrap">THE PRICE TAG</div>
+</div></div>
+<script>const tl=gsap.timeline({paused:true});tl.set("#all",{opacity:1},0);window.__timelines={main:tl};</script></body></html>

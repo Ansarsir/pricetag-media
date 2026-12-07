@@ -42,3 +42,6 @@ Goal: someone scrolling should recognise a Price Tag video in 2 seconds, with th
 
 ## Before rendering
 Snapshot 4 frames (cold open, a number reveal, a story scene, the final reveal) and check each one against sections 1-8. Fix anything that could belong to any other channel.
+
+## Reference implementation
+production/brand_preview/ holds the approved-style preview: page.py (TAG SVG rig with hourglass fill, blink, brows, flip reveal, audio-driven lip-sync from mouth.json, receipt print-in with steps(), line boil filters, paper grain), build.py (VO placement, synthesized printer/ding/thud/tear/pop SFX, ducked pluck bed, lip-sync envelope) and thumb_template.html (thumbnail system). Reuse these components instead of redrawing.
