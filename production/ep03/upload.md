@@ -62,3 +62,8 @@ Shorts hook (README rule 11): "?" tag first 3 s, reveal in the last 3 s:
 2. 12%: taxes' share of a gallon, Sep 2026 (EIA)
 3. 2.4¢: per gallon for each $1 a barrel (EIA rule of thumb)
 4. $462: 2026 extra at 12 gal/week (our calculation, EIA averages)
+
+## Upload status (2026-12-13 ~13:05 ET)
+NOT uploaded yet: the owner's Mac disconnected from the bridge just before the first upload, so nothing was sent to Studio.
+All files are on main and ready for the raw-URL fetch method in WEEKLY.md. Schedule as above:
+Long Tue Dec 15 9:00 AM ET; Shorts Wed Dec 16, Thu Dec 17, Sat Dec 19, Sun Dec 20, 12:00 PM ET.
