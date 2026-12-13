@@ -26,3 +26,10 @@
 5. Append a dated "## Week of YYYY-MM-DD" entry below with: what we studied, what we copied (format ideas, never their content), what we did differently, and the result once known.
 
 ## Log
+
+## Week of 2026-12-13 (ep03: gas prices)
+- Studied: what's out there on "why gas prices rise fast and fall slowly" in 2026: St. Louis Fed blog (Aug), Virginia Tech and Georgia Tech explainers, Marketplace and NPR audio, Justin Wolfers' "Platypus Economics" (the hidden pattern in gas prices; price-comparison apps), Axios, plus short-form "rocket and feather" clips. Benchmark channels (How Money Works, Economics Explained, Two Cents) cover oil shocks as macro stories; YouTube itself couldn't be browsed from this session's search tool, so recent uploads/outliers per channel weren't checked this week (gap to fix next week via Studio's browser).
+- Pattern we borrowed: news-reactive one-third of the slate (Economics Explained), "the hidden business behind X" framing (How Money Works), loss framing in the title.
+- What we do differently: an itemised "receipt for one gallon" (EIA components, Sep vs Sep) showing who got the raise; it's the one visual nobody else had, and it fits our brand world. Opinion stated plainly (taxes are innocent, compare stations).
+- Picks: topic #3 reframed (the bank said "a third more", but the real year-over-year gap is about 18%, so the angle became "oil fell, why is gas still 50¢ up?"). Titles considered: (1) Oil Fell. So Why Is Gas Still About 50 Cents More Than Last Year? (2) Where Your Extra 50 Cents a Gallon Actually Goes (3) Gas Is Falling. Why So Slowly? Picked 1. Thumbnail: "OIL FELL. GAS?" + pump + TAG "+52¢". Hook: TAG "?" at 0:02, Reuters + AAA by 0:20.
+- Result: TBD next week.

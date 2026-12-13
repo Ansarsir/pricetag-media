@@ -5,8 +5,8 @@ Audience: US earners 22–35. Angle: "the money behind everyday things": curiosi
 |---|---|---|---|---|
 | 1 | How credit card companies make money (even if you pay in full) | Use cards without paying interest | High | DONE ep01 (published 2026-11-30) |
 | 2 | Why your credit score matters more than your salary | How scores are built and fixed | High | DONE ep02 (scheduled 2026-12-08) |
-| 3 | Why gas costs a third more than last year | What drives prices you can't control | Medium | next |
-| 4 | How "Buy Now, Pay Later" really makes money | Hidden costs of splitting payments | High | |
+| 3 | Why gas costs a third more than last year | What drives prices you can't control | Medium | DONE ep03 (scheduled 2026-12-15; reframed: "Oil fell, why is gas still 50¢ up?") |
+| 4 | How "Buy Now, Pay Later" really makes money | Hidden costs of splitting payments | High | next |
 | 5 | Why rent never goes down | Rent vs buy maths | High | |
 | 6 | How banks make money from your checking account | Where to keep cash so it earns | High | |
 | 7 | Why your electricity bill keeps rising | Cutting fixed costs | Medium | |
